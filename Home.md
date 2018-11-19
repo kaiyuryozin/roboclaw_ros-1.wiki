@@ -20,3 +20,25 @@ IonMotionには、速度と位置の値をオートチューニングするオ�
 
 使用法
 あなたのcatkinワークスペースにレポをクローンするだけです。 これには、ROSパッケージとモータコントローラドライバが含まれています。 REMがあなたがそれを与えるdevポートを使用するためのパーミッションを持っていることを確認してください。
+
+## パラメーター
+起動ファイルは、コマンドラインで引数を指定して設定することも、起動ファイルやrosparamサーバの値を変更することもできます。
+
+| Parameter       | Default       | Definition                                        |
+|:----------------|:--------------|:--------------------------------------------------|
+| dev             | /dev/ttyACM0  | Dev that is the Roboclaw                          |
+| baud   	  |  115200       | Baud rate the Roboclaw is configured for          |
+| address         |  128          | The address the Roboclaw is set to, 128 is 0x80   |
+| max_speed       |    2.0        | Max speed allowed for motors in meters per second |
+| ticks_per_meter | 4342.2        | The number of encoder ticks per meter of movement |
+| base_width      |    0.315      | Width from one wheel edge to another in meters    |
+
+## トピック
+Subscribed/cmd_vel（[geometry_msgs/Twist](http://docs.ros.org/api/geometry_msgs/html/msg/Twist.html)）  
+Velocity commands for the mobile base. Published/odom（[nav_msgs/Odometry](http://docs.ros.org/api/nav_msgs/html/msg/Odometry.html)）
+Odometry output from the mobile base.
+
+IF SOMETHING IS BROEKN: 問題を提出してください。  
+修正が必要なものを追跡するのがずっと簡単です。  
+また、問題を解決した他の人たちが貢献できるようにします。   
+あなたが混乱していると私に電子メールを送ってもらえたら、私はreadmeの中で何か見落としているかもしれません。
